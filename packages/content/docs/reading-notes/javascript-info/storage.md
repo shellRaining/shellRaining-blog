@@ -1,5 +1,6 @@
 ---
 title: JavaScript 中的持久化
+description: IndexedDB 在升级数据库时创建对象库和索引，读写数据则要用事务。两次写入之间如果等待网络请求，事务可能在第二次写入前就已自动提交。
 tag:
   - reading-notes
   - javascript

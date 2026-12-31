@@ -1,5 +1,6 @@
 ---
 title: vitepress 中实现画廊
+description: 构建 VitePress 画廊时，用 Tree-sitter 从已有的 Markdown 条目提取标题和图片链接。相册进入视口后再加载图片，并在浏览器里缓存。
 tag:
   - source-code
   - vitepress

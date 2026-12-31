@@ -1,5 +1,6 @@
 ---
 title: JavaScript 执行上下文
+description: 为什么把 for 循环中的 var 改成 let，闭包打印的值就不同了？从 JavaScript 执行上下文中的变量绑定和作用域链看每轮循环的环境记录。
 tag:
   - fundamentals
 date: 2024-02-27

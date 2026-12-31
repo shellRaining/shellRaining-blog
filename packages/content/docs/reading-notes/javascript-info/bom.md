@@ -1,5 +1,6 @@
 ---
 title: BOM 对象
+description: 前端路由用 history.pushState 切换同源 URL 时，浏览器不会向服务器发请求。把滚动位置也存进历史记录，前进或后退时就能恢复阅读进度。
 tag:
   - reading-notes
   - javascript

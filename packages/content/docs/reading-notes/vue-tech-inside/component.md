@@ -1,5 +1,6 @@
 ---
 title: 从组件模板到实际 DOM
+description: Vue 首次挂载组件时，渲染函数先生成虚拟节点树，patch 再递归处理各类节点。父元素先于子元素创建，却要等子元素挂载后才插入容器。
 tag:
   - reading-notes
   - vue

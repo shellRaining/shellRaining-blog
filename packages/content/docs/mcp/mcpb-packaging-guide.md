@@ -1,5 +1,6 @@
 ---
 title: MCPB 介绍
+description: 对比二进制和 Node.js 两种 MCP Bundle 的目录结构，配置 manifest.json，再用 MCPB 命令行工具校验并打包服务。
 tag:
   - mcp
 date: 2026-01-08

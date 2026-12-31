@@ -1,5 +1,6 @@
 ---
 title: MCP 传输方式
+description: 本地 stdio 和远程 Streamable HTTP 如何传递 JSON-RPC 消息？结合请求示例解释会话 ID、断线重连，以及新旧两种传输方式对 SSE 的用法。
 tag:
   - mcp
 date: 2025-08-07

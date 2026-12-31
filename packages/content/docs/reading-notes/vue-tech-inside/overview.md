@@ -1,5 +1,6 @@
 ---
 title: Vue 整体设计
+description: Vue 3 把模板编译器和运行时拆成独立的包，Rollup 根据构建目标选择入口。用 Vite 插件预编译单文件组件后，浏览器就不必再加载模板编译器。
 tag:
   - reading-notes
   - vue

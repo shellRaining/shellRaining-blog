@@ -1,5 +1,6 @@
 ---
 title: JavaScript debug 模块
+description: 调试 VitePress 时，为什么看得到 console.log 却看不到 debug 的输出？在 Node.js 中，debug 模块可以按命名空间开关调试日志。
 tag:
   - dev-tools
 date: 2025-02-24

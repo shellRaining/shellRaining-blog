@@ -1,5 +1,6 @@
 ---
 title: vitepress 构建流程
+description: VitePress 为每篇 Markdown 文章生成对应的 HTML 文件。首次打开页面时，浏览器通过 modulepreload 并行加载框架代码和精简版页面模块。
 tag:
   - source-code
   - vitepress

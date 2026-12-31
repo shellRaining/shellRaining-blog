@@ -1,5 +1,6 @@
 ---
 title: TypeScript 类型深入
+description: 判断两个 TypeScript 函数类型能否相互赋值，除了看必选参数的个数，还要看参数类型的逆变和返回值类型的协变。泛型函数则要先统一类型参数再比较。
 tag:
   - reading-notes
   - typescript

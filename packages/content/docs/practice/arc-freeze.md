@@ -1,5 +1,6 @@
 ---
 title: arc 浏览器体验优化
+description: 在 Arc 1.57.1 里，从网页退回谷歌搜索结果后，鼠标滚轮就失灵了。关掉 Chromium 的往返缓存后，页面恢复了正常滚动。
 tag:
   - practice
 date: 2024-08-26

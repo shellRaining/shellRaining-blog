@@ -1,5 +1,6 @@
 ---
 title: 全栈月记一：Redis
+description: 本机实测，进程内的 JavaScript Map 读写比 Redis 快得多。应用部署到多个节点后，Redis 能让它们共享缓存，减少落到数据库的查询。
 tag:
   - practice
   - full-stack

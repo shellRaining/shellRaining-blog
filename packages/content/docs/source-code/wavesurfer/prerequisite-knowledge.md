@@ -1,5 +1,6 @@
 ---
 title: 学习 Wavesurfer 的前置知识
+description: 声道数、采样率和位深如何决定未压缩音频的数据量？用 Web Audio API 解码音频后，可以指定循环播放的区间，还能通过增益节点实现音量渐变。
 tag:
   - source-code
 date: 2024-08-20

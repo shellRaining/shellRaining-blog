@@ -1,5 +1,6 @@
 ---
 title: hlchunk 开发时遇到的 UTF-8 字符处理问题
+description: 用 Lua 拆分 UTF-8 字符串时，可以根据首字节判断每个字符占几个字节，也可以用模式匹配把首字节和后面的续字节一起取出。
 tag:
   - source-code
   - hlchunk

@@ -1,5 +1,6 @@
 ---
 title: git 特定场景使用实例
+description: 如何用交互式变基把改动补进历史提交，或把已提交的大文件迁移到 Git LFS？并行开发时，本地克隆和 worktree 又分别共享哪些数据？
 tag:
   - dev-tools
   - git

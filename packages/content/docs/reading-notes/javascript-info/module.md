@@ -1,5 +1,6 @@
 ---
 title: JavaScript 中的 module
+description: 浏览器多次导入同一个 ES 模块时，模块只执行一次，导入方能读到导出变量的最新值。要在运行时决定加载哪个模块，可以用动态导入。
 tag:
   - reading-notes
   - javascript

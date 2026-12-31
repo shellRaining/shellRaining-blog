@@ -1,5 +1,6 @@
 ---
 title: 博客配色方案
+description: 按用途和交互状态给 CSS 变量命名，分别定义明暗主题下的文字、背景和边框颜色，组件就不用为两套主题重复写悬停和选中样式。
 tag:
   - source-code
   - vitepress

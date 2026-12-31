@@ -1,5 +1,6 @@
 ---
 title: Claude code 实践经验
+description: 让 Claude Code 借助 MCP 语言服务器重命名一个被引用 31 次的变量，这次测试少用了 85% 的 token。多个任务并行时，我用 Git 工作树隔离改动。
 tag:
   - practice
 date: 2025-09-10

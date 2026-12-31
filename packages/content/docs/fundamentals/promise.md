@@ -1,5 +1,6 @@
 ---
 title: Promise 及其静态方法的实现
+description: 按 Promises/A+ 规范手写 Promise，用微任务调度 then 回调，处理链式调用中的返回值和异常，再实现 all、race 等静态方法。
 tag:
   - fundamentals
 date: 2024-03-07

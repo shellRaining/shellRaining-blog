@@ -1,5 +1,6 @@
 ---
 title: AI coding 复刻 CC98 过程中的经验与思考
+description: 复刻 CC98 前端时，代码全由 Agent 编写。我负责整理项目文档、选工具，再用 Oxlint、Vitest 和浏览器测试验证代码。
 tag:
   - practice
 date: 2026-07-20

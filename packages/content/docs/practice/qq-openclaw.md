@@ -1,5 +1,6 @@
 ---
 title: QQ 连接 OpenClaw 保姆级教程
+description: 在 QQ 开放平台创建机器人并配置沙箱后，用 QQBot 插件接入 OpenClaw。遇到白名单报错时，要核对网关的公网出口地址，不能填局域网地址。
 tag:
   - practice
 date: 2026-02-25

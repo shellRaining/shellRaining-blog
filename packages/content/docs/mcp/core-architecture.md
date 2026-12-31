@@ -1,5 +1,6 @@
 ---
 title: MCP 协议架构与概念
+description: 一个 MCP 宿主可以启动多个客户端，每个客户端连接一个服务端。结合 SDK 接口和 JSON-RPC 消息，区分协议层和传输层的职责。
 tag:
   - mcp
 date: 2025-07-19

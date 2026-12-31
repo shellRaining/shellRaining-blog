@@ -1,5 +1,6 @@
 ---
 title: 我个人对 Skill 的看法
+description: 把说明和脚本打包成 Skill，自己用很方便，分发给别人却可能缺运行时或依赖。再加上版本难管理，我更愿意把它当成个人工具。
 tag:
   - practice
 date: 2026-03-16

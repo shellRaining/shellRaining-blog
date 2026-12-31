@@ -1,5 +1,6 @@
 ---
 title: vitepress 中获取文件历史版本
+description: 在 VitePress 的 transformPageData 钩子里用 Git 读取每篇文章的提交时间和哈希值，在标题旁列出历史版本，点击即可跳转到 GitHub。
 tag:
   - source-code
   - vitepress

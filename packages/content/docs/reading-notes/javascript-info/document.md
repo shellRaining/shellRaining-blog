@@ -1,5 +1,6 @@
 ---
 title: JavaScript document
+description: querySelectorAll 返回静态列表，getElementsByTagName 返回实时集合。往 DOM 树里添加匹配的元素时，只有后者会自动更新。
 tag:
   - reading-notes
   - javascript

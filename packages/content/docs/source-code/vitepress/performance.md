@@ -1,5 +1,6 @@
 ---
 title: 博客性能优化随笔
+description: VitePress 会在文章链接进入视口时预取对应的页面模块。博客还按实际用到的字符裁剪字体，把字体文件缩到约 300 KB，再通过预加载减少请求等待。
 tag:
   - source-code
   - vitepress

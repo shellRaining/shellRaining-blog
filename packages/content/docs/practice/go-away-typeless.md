@@ -1,5 +1,6 @@
 ---
 title: Say goodbye to Typeless
+description: Typeless 缩减免费听写额度后，我在 macOS 上改用 VoiceInk，接入本地 Qwen3-ASR 转写，再让润色模型结合个人词典和屏幕文字纠错。
 tag:
   - practice
 date: 2026-11-22

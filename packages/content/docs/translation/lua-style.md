@@ -1,5 +1,6 @@
 ---
 title: Lua 代码风格指南
+description: 《Lua 代码风格指南》中译。指南参考《Lua 编程》和《Lua 5.1 参考手册》，用示例说明如何根据作用域给变量命名、用局部表导出模块。
 tag:
   - translation
   - lua

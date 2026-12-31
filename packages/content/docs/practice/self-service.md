@@ -1,5 +1,6 @@
 ---
 title: 在 MacBook Air 上自建服务
+description: 我在闲置的 MacBook Air 上用 Docker Compose 搭建了 Nextcloud 和 Vaultwarden，借助内网穿透在不同设备上访问文件和密码。
 tag:
   - practice
 date: 2025-08-02

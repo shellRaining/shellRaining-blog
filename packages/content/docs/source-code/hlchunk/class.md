@@ -1,5 +1,6 @@
 ---
 title: hlchunk 对类的实现
+description: hlchunk 用 Lua 元表让类可以像函数一样调用，创建实例时再把类设为实例的元表。子类复制父类的字段，未定义构造函数时就调用父类的构造函数。
 tag:
   - source-code
   - hlchunk

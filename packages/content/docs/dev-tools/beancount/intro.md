@@ -1,5 +1,6 @@
 ---
 title: 初识 beancount
+description: 用餐费和工资说明复式记账中各笔分录的金额为什么要相加为零，再用 Beancount 开设账户、记录交易，通过余额断言核对账目。
 tag:
   - dev-tools
   - beancount

@@ -1,5 +1,6 @@
 ---
 title: treesitter 入门
+description: 用 Tree-sitter 的 Node.js 绑定解析 JavaScript，再通过字段、捕获和谓词查询语法树，找出未初始化的变量声明和键值同名的对象属性。
 tag:
   - dev-tools
   - treesitter

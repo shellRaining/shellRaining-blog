@@ -1,5 +1,6 @@
 ---
 title: chunk 的动画效果原理及实现方式
+description: 终端里的字符只能整格移动。hlchunk 根据动画总时长和格数计算每一步的间隔，用异步定时器逐格绘制高亮线，光标移动时可以中断动画。
 tag:
   - source-code
   - hlchunk

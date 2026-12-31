@@ -1,5 +1,6 @@
 ---
 title: Vitepress 路由实现
+description: VitePress 路由器拦截站内链接点击，区分页内锚点和跨页跳转。返回首页时若网址变了而页码没变，可以在 onAfterRouteChanged 钩子里同步分页状态。
 tag:
   - source-code
   - vitepress

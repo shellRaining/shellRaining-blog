@@ -1,5 +1,6 @@
 ---
 title: flex 单值语法
+description: flex 设为 auto 或 1 时，元素都能伸缩，为什么最终宽度却不同？两种简写的 flex-basis 不同，决定了分配空间时是否以内容或指定尺寸为起点。
 tag:
   - reading-notes
   - css

@@ -1,5 +1,6 @@
 ---
 title: 常见的 web 攻击方式
+description: XSS 让网页执行恶意脚本，CSRF 则利用浏览器自动携带的凭证伪造请求。转义 HTML 和限制脚本来源有助于防范前者，校验令牌和设置 SameSite 可防范后者。
 tag:
   - fundamentals
 date: 2024-03-15

@@ -1,5 +1,6 @@
 ---
 title: 编写 MCP 的最佳实践
+description: 用 TypeScript 定义 MCP 工具的输入和结构化输出，区分协议错误和运行时错误，处理 stdio 日志、长连接资源复用与远程服务并发。
 tag:
   - mcp
 date: 2025-12-09
@@ -16,7 +17,7 @@ series:
 
 这不仅是 MCP 编写时的最佳实践，更是编写所有生产环境代码的最佳实践，比如 TypeScript，你应该对所有 await 的操作做 try catch 处理，避免遗漏的 error 导致程序崩溃
 
-- 明确区分协议错误、输入校验错误、运行时错误。这里的协议层错误是指 MCP SDK 无法处理的错误，比如 JSON-RPC parse error 等，具体可以看 [这篇文章](https://shellraining.xyz/docs/reading-notes/mcp/core-architecture.html#%E4%BC%A0%E8%BE%93%E5%B1%82)
+- 明确区分协议错误、输入校验错误、运行时错误。这里的协议层错误是指 MCP SDK 无法处理的错误，比如 JSON-RPC parse error 等，具体可以看 [这篇文章](https://shellraining.xyz/docs/mcp/core-architecture.html#%E4%BC%A0%E8%BE%93%E5%B1%82)
 - 对于输入错误，工具内部采用严格的输入校验（TS 使用 zod，Python 使用类型提示或 Pydantic 等）。下面是两个规定输入输出的例子，使用这些工具可以在 IDE 获取非常精确的类型补全，因此极力推荐编写良好的 schema 定义
 
   ```typescript

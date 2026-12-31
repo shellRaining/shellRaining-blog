@@ -1,5 +1,6 @@
 ---
 title: 客户端能力
+description: MCP 服务端怎么知道客户端打开了哪些项目？用 TypeScript 演示如何检查 Roots 能力、请求目录列表，并在工作区变化时更新列表。
 tag:
   - mcp
 date: 2025-07-19

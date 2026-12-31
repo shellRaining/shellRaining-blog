@@ -1,5 +1,6 @@
 ---
 title: hlchunk 性能优化
+description: 光标移动时，hlchunk 对代码块高亮做防抖，对缩进线渲染做节流。缓存缩进值和 extmark 后，滚动窗口时只需补画新出现的几行。
 tag:
   - source-code
   - hlchunk

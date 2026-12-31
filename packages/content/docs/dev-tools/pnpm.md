@@ -1,5 +1,6 @@
 ---
 title: 包管理工具的目录结构
+description: 为什么用 npm 只安装了 Express，项目里却能直接引用 debug？对比 npm 的扁平目录和 pnpm 的软链接，看看幽灵依赖是怎么产生的。
 tag:
   - dev-tools
 date: 2024-09-05

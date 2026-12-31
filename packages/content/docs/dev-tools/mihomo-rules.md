@@ -1,5 +1,6 @@
 ---
 title: mihomo rules
+description: 用 Mihomo 代理访问 GitHub 时，如何保留内网访问？通过规则覆写让内网域名走系统 DNS 解析，并为指定域名和地址添加直连规则。
 tag:
   - dev-tools
 date: 2026-04-20

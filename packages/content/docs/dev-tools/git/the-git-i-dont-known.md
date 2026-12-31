@@ -1,5 +1,6 @@
 ---
 title: 我不知道的 Git
+description: 为什么 Git 变基后提交的哈希值变了？对照分支图看 cherry-pick 如何重放一次提交的改动，再看 rebase 如何依次重放一组提交。
 tag:
   - dev-tools
   - git

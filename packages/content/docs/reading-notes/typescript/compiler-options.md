@@ -1,5 +1,6 @@
 ---
 title: TSConfig
+description: TSConfig 用 files 逐个指定文件，用 include 按通配符匹配文件。开启 allowJs 后，匹配范围还包括 JavaScript 文件。
 tag:
   - reading-notes
   - typescript
