@@ -4,11 +4,16 @@ import type { ShellRainingBlogThemeConfig } from "@shellraining/theme/config";
 
 const baseUrl = "https://shellraining.xyz";
 const title = "shellRaining's blog";
+const author = {
+  name: "shellRaining",
+  link: "https://github.com/shellRaining",
+};
 const shellRainingBlogThemeConfigOpts = createConfig({
   baseUrl,
   rss: {
     title,
     baseUrl,
+    author,
     description: "feedId:161810250393119744+userId:84194849099223040",
     copyright: "Copyright (c) 2023-present, shellRaining",
   },
@@ -16,9 +21,10 @@ const shellRainingBlogThemeConfigOpts = createConfig({
 
 export default defineConfig<ShellRainingBlogThemeConfig>({
   extends: shellRainingBlogThemeConfigOpts,
-  lang: "zh-cn",
+  lang: "zh-CN",
   title,
-  description: "A VitePress Site",
+  description:
+    "shellRaining 的个人博客，记录 MCP 服务开发、AI 编程实践、VitePress 和 Neovim 插件源码阅读，也写读书笔记和生活随笔。",
   vue: {
     template: {
       compilerOptions: {
@@ -38,7 +44,7 @@ export default defineConfig<ShellRainingBlogThemeConfig>({
           svg: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Tabler Icons by Paweł Kuna - https://github.com/tabler/tabler-icons/blob/master/LICENSE --><path pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6c-.6.6-.6 1.2-.5 2V21"/></svg>',
         },
         ariaLabel: "GitHub",
-        link: "https://github.com/shellRaining",
+        link: author.link,
       },
       {
         icon: {

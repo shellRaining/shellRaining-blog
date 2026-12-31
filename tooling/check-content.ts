@@ -22,6 +22,7 @@ interface ValidationContext {
   ignoredDirectories: Set<string>;
   ignoredFiles: Set<string>;
   allowedTags: Set<string>;
+  descriptions: Map<string, string>;
   errors: string[];
 }
 
@@ -40,6 +41,7 @@ async function ensureContentRules(): Promise<ValidationContext> {
     ignoredDirectories: new Set(rules.ignoredDirectories ?? []),
     ignoredFiles: new Set(rules.ignoredFiles ?? []),
     allowedTags: new Set(rules.allowedTags),
+    descriptions: new Map(),
     errors: [],
   };
 }
@@ -120,6 +122,26 @@ async function checkFile(
   const fileContent = await readFile(fullPath, "utf8");
   const parsed = matter(fileContent);
   const data = parsed.data ?? {};
+  if (typeof data.title !== "string" || !data.title.trim()) {
+    ctx.errors.push(`文章缺少标题 title：${relativePath}`);
+  }
+  if (
+    !(data.date instanceof Date || typeof data.date === "string") ||
+    !Number.isFinite(new Date(data.date).getTime())
+  ) {
+    ctx.errors.push(`文章缺少有效的发布日期 date：${relativePath}`);
+  }
+  const description =
+    typeof data.description === "string" ? data.description.trim() : "";
+  if (!description) {
+    ctx.errors.push(`请为文章填写摘要 description：${relativePath}`);
+  } else if (ctx.descriptions.has(description)) {
+    ctx.errors.push(
+      `文章摘要重复：${relativePath} 和 ${ctx.descriptions.get(description)}`,
+    );
+  } else {
+    ctx.descriptions.set(description, relativePath);
+  }
   const tagsField = data.tag ?? data.tags;
 
   if (data.tags && !data.tag) {
@@ -136,10 +158,11 @@ async function checkFile(
   const tags = tagsField.map((item: unknown) =>
     typeof item === "string" ? item.trim() : item,
   );
-  const invalidType = tags.some(
-    (item: unknown) => typeof item !== "string" || item.length === 0,
-  );
-  if (invalidType) {
+  if (
+    !tags.every(
+      (item): item is string => typeof item === "string" && item.length > 0,
+    )
+  ) {
     ctx.errors.push(`tag 需为非空字符串数组：${relativePath}`);
     return;
   }
