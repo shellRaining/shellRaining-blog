@@ -1,5 +1,6 @@
 ---
 title: HTTP 重定向
+description: 页面永久迁移可用 301，站点维护期间临时跳转可用 302。浏览器按 Location 响应头访问新地址，跳转路径一旦绕回原处，就可能陷入重定向循环。
 tag:
   - reading-notes
 date: 2024-09-13

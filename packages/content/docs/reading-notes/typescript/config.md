@@ -1,5 +1,6 @@
 ---
 title: TypeScript 配置管理
+description: 为什么把 target 设为 ES6，调用 ES2017 才有的 padStart 也能通过类型检查？lib 可以补充类型声明，却不会给旧环境补上这个方法。
 tag:
   - reading-notes
   - typescript

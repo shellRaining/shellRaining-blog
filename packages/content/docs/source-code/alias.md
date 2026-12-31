@@ -1,5 +1,6 @@
 ---
 title: rollup alias 插件
+description: 在 Rollup 的 resolveId 钩子里匹配导入路径的前缀，把别名替换成实际路径，再用 Rollup 打包这个 TypeScript 插件并生成类型声明。
 tag:
   - source-code
 date: 2024-07-01

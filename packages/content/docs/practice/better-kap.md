@@ -1,5 +1,6 @@
 ---
 title: 使用 kap 时候的问题记录
+description: 在 M3 MacBook 上安装 Rosetta 后，Kap 不再一启动就崩溃。录屏时要录下系统声音，还得打开 Background Music 并选它作为音频输入。
 tag:
   - practice
 date: 2024-08-26

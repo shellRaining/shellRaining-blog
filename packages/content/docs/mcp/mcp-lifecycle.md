@@ -1,5 +1,6 @@
 ---
 title: MCP 生命周期
+description: 从一组 initialize 请求和响应看 MCP 客户端与服务端如何确认协议版本、协商能力，以及 initialized 通知在握手中的作用。
 tag:
   - mcp
 date: 2025-06-28

@@ -1,5 +1,6 @@
 ---
 title: neovim devtools 插件开发记录
+description: 在 Neovim 窗口里打印日志会再次触发渲染回调。devtools.nvim 将 vim.notify 和 vim.print 的输出重定向到文件，方便在编辑器外实时查看。
 tag:
   - dev-tools
   - neovim

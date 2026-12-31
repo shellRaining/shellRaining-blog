@@ -1,5 +1,6 @@
 ---
 title: MCP 官方注册表
+description: MCP Registry 保存的是服务元数据，代码仍由 npm、PyPI 等平台托管。从本地运行注册表到发布和查询服务，看看镜像源如何为客户端提供列表。
 tag:
   - mcp
 date: 2025-09-03

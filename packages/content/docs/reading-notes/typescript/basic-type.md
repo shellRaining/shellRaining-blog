@@ -1,5 +1,6 @@
 ---
 title: TypeScript 基础类型
+description: TypeScript 的接口可以继承其他接口，也能合并同名声明。类型别名还能表示联合类型，配合递归定义就能描述嵌套的 JSON 对象和数组。
 tag:
   - reading-notes
   - typescript

@@ -1,5 +1,6 @@
 ---
 title: 终端是如何工作的
+description: 译自《How Terminals Work》。通过交互示例追踪按键如何经 PTY 传给 Shell，以及终端如何根据转义序列移动光标、改变颜色。
 tag:
   - fundamentals
 date: 2026-02-26

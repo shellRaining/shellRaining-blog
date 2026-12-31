@@ -1,5 +1,6 @@
 ---
 title: HTTP 版本
+description: HTTP/2 用二进制分帧和多路复用解决了 HTTP/1.1 响应必须按序返回的问题，但 TCP 丢包仍会阻塞其他流。HTTP/3 改用 QUIC 来隔离不同流的传输。
 tag:
   - reading-notes
 date: 2024-03-06

@@ -1,5 +1,6 @@
 ---
 title: ncm 格式转换
+description: 网易云音乐的 NCM 是容器，光看扩展名无法判断音质。实测这首歌的内层音频是 320 kbps 的 MP3，转成 24 位 FLAC 也恢复不了丢失的音频信息。
 tag:
   - practice
 date: 2026-05-31

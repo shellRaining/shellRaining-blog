@@ -1,5 +1,6 @@
 ---
 title: Alma 桌面 Agent 应用体验
+description: Alma 会根据对话挑选工具，也能用 ToolSearch 查找可用的 MCP 工具。实测时子任务无法单独指定模型，创建记忆时还遇到了向量维度不匹配的问题。
 tag:
   - dev-tools
 date: 2026-01-23

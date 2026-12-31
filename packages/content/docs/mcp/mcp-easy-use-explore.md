@@ -1,5 +1,6 @@
 ---
 title: MCP 易用性探索
+description: 用户没装 Node.js 或 Python，MCP 服务怎么跑起来？比较用 Skill 寻找运行时、用 MCPB 分发可执行文件、进程内通信和远程部署的取舍。
 tag:
   - mcp
 date: 2026-01-07

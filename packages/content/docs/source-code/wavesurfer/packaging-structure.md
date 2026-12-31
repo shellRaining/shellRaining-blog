@@ -1,5 +1,6 @@
 ---
 title: WaveSurfer 的打包结构
+description: WaveSurfer 用 exports 为主模块和插件指定不同的导入入口。构建时先用 tsc 生成类型声明，再用 Rollup 分别打包，避免重复生成声明文件。
 tag:
   - source-code
 date: 2024-09-02

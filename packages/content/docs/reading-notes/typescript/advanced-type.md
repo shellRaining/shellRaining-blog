@@ -1,5 +1,6 @@
 ---
 title: TypeScript 高级类型
+description: TypeScript 的 Pick 用 keyof 约束可选取的属性名，再用映射类型保留对应字段。Exclude 则用分布式条件类型和 never 过滤联合类型中的成员。
 tag:
   - reading-notes
   - typescript

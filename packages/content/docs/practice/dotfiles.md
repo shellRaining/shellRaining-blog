@@ -1,5 +1,6 @@
 ---
 title: MacOS 下的点文件管理
+description: 我用 Git 管理脱敏后的 macOS 配置文件。换到新 Mac 时，用脚本把配置软链接到各个工具读取的位置，再让 Homebrew 按清单装回常用软件。
 tag:
   - practice
 date: 2024-08-23

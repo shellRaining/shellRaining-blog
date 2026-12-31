@@ -1,5 +1,6 @@
 ---
 title: WaveSurfer 的生命周期
+description: WaveSurfer 把音频加载推迟到微任务中，让同步注册的插件先完成初始化。绘制长音频的波形时，渲染器按视口宽度分块，只绘制当前块和相邻两块。
 tag:
   - source-code
 date: 2024-08-20

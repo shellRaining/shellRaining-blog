@@ -1,5 +1,6 @@
 ---
 title: JavaScript 中的 RegExp
+description: 为什么同一段正则表达式用字面量能匹配数字，改用 RegExp 构造函数却匹配不到？字符串会先处理一遍转义，模式里的反斜杠也得转义。
 tag:
   - reading-notes
   - javascript

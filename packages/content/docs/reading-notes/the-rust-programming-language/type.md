@@ -1,5 +1,6 @@
 ---
 title: rust 类型系统
+description: Rust 不会隐式转换不同的数值类型，用 as 把较宽的整数转成较窄的整数时会截断高位。组合多个值时，元组允许混用类型，数组则要求元素类型一致。
 tag:
   - reading-notes
 date: 2024-10-04

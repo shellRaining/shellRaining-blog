@@ -1,5 +1,6 @@
 ---
 title: MCP debug 最佳实践
+description: 调试 stdio 模式的 MCP 服务时，让宿主启动进程，再用 VS Code 附加调试。另附日志排查方法和 Proxyman 抓不到 Node 请求时的处理过程。
 tag:
   - mcp
 date: 2025-12-10

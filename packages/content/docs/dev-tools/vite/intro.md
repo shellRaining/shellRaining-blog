@@ -1,5 +1,6 @@
 ---
 title: 重拾 vite
+description: Vite 6 在开发时用 esbuild 预构建依赖，借助浏览器原生 ES 模块按需转换源码。它只转译 TypeScript，类型检查可以交给 tsc 单独运行。
 tag:
   - dev-tools
   - vite
@@ -76,7 +77,7 @@ Vite 天然支持导入 TypeScript，开发阶段能够按需转换，但是这�
 
 但是需要注意一些 `tsconfig.json` 的配置：
 
-1. `isolatedModules`：由于 vite 使用 esbuild 进行逐文件的构建，并不会使用 tsc 进行整个工程的类型检查，所以这个选项是需要打开的，具体可以看 [TypeScript isolatedModules](../../reading-notes/typescript/config.md#isolatedModules)
+1. `isolatedModules`：由于 vite 使用 esbuild 进行逐文件的构建，并不会使用 tsc 进行整个工程的类型检查，所以这个选项是需要打开的，具体可以看 [TypeScript isolatedModules](https://www.typescriptlang.org/tsconfig/isolatedModules.html)
 2. `target`：还是由于使用了 esbuild，`tsconfig.json` 中的 `target` 选项会被忽略，应该优先指定 `vite.config.js` 中的 `build.target` 或者 `esbuild.target` 字段
 3. 除了这些还有很多的编译选项都会收到影响，可以查看[官方文档](https://cn.vite.dev/guide/features#other-compiler-options-affecting-the-build-result)
 

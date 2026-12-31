@@ -1,5 +1,6 @@
 ---
 title: view transition API 介绍
+description: View Transition API 如何用 DOM 更新前后的快照生成过渡动画？在博客中按需设置和移除元素的过渡名称，能避免切换主题时误触发页面切换动画。
 tag:
   - fundamentals
 date: 2024-08-02

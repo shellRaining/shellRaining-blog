@@ -1,5 +1,6 @@
 ---
 title: rust 所有权
+description: 在 Rust 中，把 String 赋给另一个变量会转移所有权，原变量不能再读。整数实现了 Copy，赋值后仍可使用原变量。
 tag:
   - reading-notes
 date: 2024-10-04

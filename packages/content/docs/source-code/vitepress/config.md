@@ -1,5 +1,6 @@
 ---
 title: vitepress 配置文件的工作流程
+description: VitePress 开发服务器解析用户配置，通过虚拟模块把站点数据传给浏览器。客户端将数据注入 Vue 应用，组件就能用 useData 读取配置。
 tag:
   - source-code
   - vitepress

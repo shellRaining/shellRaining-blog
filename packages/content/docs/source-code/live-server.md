@@ -1,5 +1,6 @@
 ---
 title: live-server 是如何工作的
+description: 用 Node.js 实现一个简版 live-server，监视文件变动，通过 WebSocket 通知浏览器刷新。如果改的是 CSS，浏览器只重新加载样式表。
 tag:
   - source-code
 date: 2024-06-28

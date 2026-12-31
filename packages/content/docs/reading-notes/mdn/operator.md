@@ -1,5 +1,6 @@
 ---
 title: JavaScript 操作符，表达式，语句拾遗
+description: 异步函数直接返回一个已有的 Promise，调用方拿到的却是新对象。把同一个原生 Promise 传给 Promise.resolve，得到的仍是原来的引用。
 tag:
   - reading-notes
   - javascript

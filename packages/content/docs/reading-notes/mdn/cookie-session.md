@@ -1,5 +1,6 @@
 ---
 title: cookie 和 session
+description: HTTP 请求本身不记录登录状态。服务器通过 Set-Cookie 下发会话标识，浏览器在后续请求中带回这个标识，服务器就能找到对应的 Session。
 tag:
   - reading-notes
 date: 2024-03-15

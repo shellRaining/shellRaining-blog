@@ -1,5 +1,6 @@
 ---
 title: chunk 的缓存实现
+description: hlchunk 用嵌套的 Lua 表按缓冲区编号、行号和列号缓存数据。读写共用同一个查找函数，只有写入时才补齐缺失的中间层。
 tag:
   - source-code
   - hlchunk

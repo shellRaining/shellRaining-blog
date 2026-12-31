@@ -1,5 +1,6 @@
 ---
 title: TypeScript 模块
+description: 只用 import type 导入类型时，TypeScript 编译后会移除这条导入语句。若还要执行模块顶层的初始化代码，就得单独导入模块来保留副作用。
 tag:
   - reading-notes
   - typescript

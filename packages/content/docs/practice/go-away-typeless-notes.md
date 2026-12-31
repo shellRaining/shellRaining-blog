@@ -1,5 +1,6 @@
 ---
 title: VoiceInk + Qwen3-ASR 进阶调优与踩坑备忘
+description: 统计 63 条 VoiceInk 听写记录，平均每条录音 15 秒，Qwen3-ASR 转写约用 1 秒，Haiku 润色约用 5.7 秒。想让文字更快上屏，优先换润色模型。
 tag:
   - practice
 date: 2026-11-22

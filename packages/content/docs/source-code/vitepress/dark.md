@@ -1,5 +1,6 @@
 ---
 title: vitepress 主题切换
+description: 禁用 VitePress 默认主题切换组件后，暗色页面加载时可能先闪一下白屏。在页面头部用内联脚本读取用户偏好，提前给根元素加上 dark 类即可避免闪烁。
 tag:
   - source-code
   - vitepress

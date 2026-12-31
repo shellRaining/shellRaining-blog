@@ -1,5 +1,6 @@
 ---
 title: WaveSurfer 频谱图加载与绘制流程
+description: WaveSurfer 频谱图插件对音频分窗做快速傅里叶变换，再把各频率的强度映射成颜色。缩放时缓存变换结果，把重采样交给浏览器，可以减少重绘耗时。
 tag:
   - source-code
 date: 2024-08-25

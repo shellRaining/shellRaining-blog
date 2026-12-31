@@ -1,5 +1,6 @@
 ---
 title: WaveSurfer 的事件发射器实现
+description: WaveSurfer 的事件发射器用 TypeScript 泛型把事件名和回调参数类型关联起来，用 Set 保存监听器，并在一次性监听器触发后自动取消订阅。
 tag:
   - source-code
 date: 2024-08-06

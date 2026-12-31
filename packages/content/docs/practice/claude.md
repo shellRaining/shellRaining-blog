@@ -1,5 +1,6 @@
 ---
 title: 白嫖 claude 3个月！
+description: 2024 年，我用谷歌云当时的试用额度在 Vertex AI 上启用了 Claude 3.5 Sonnet，再通过 Cloudflare Workers 接入 Chatbox。
 tag:
   - practice
 date: 2024-07-28
