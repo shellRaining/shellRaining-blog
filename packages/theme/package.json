@@ -4,6 +4,7 @@
   "author": "shellRaining",
   "main": "./src/index.ts",
   "dependencies": {
+    "cheerio": "1.0.0-rc.10",
     "consola": "^3.4.2",
     "dayjs": "^1.11.13",
     "exifreader": "^4.32.0",

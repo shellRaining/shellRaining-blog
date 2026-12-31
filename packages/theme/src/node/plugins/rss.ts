@@ -4,7 +4,9 @@ import type { PluginOption } from "vite";
 import type { SiteConfig, MarkdownEnv } from "vitepress";
 import { Feed } from "feed";
 import type { FeedOptions } from "feed";
+import { load } from "cheerio";
 import matter from "gray-matter";
+import { pagePath } from "../utils/page-path";
 
 // Helper functions that were in @sugarat/theme-shared
 
@@ -93,7 +95,7 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
       excerpt: true,
     });
 
-    if (frontmatter.layout === "home" || frontmatter.publish === false) {
+    if (!page.page.startsWith("docs/") || frontmatter.publish === false) {
       continue;
     }
 
@@ -109,7 +111,7 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
     frontmatter.description =
       frontmatter.description || excerpt || getTextSummary(content, 100);
 
-    const url = `/${page.page.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, config.cleanUrls ? "" : ".html")}`;
+    const url = pagePath(page.page, config.cleanUrls);
 
     posts.push({
       filepath: page.filepath,
@@ -138,6 +140,49 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
   return posts;
 }
 
+// RSS 阅读器没有 Vue 运行时。保留图文和链接，交互组件引回原文。
+export function feedHtml(html: string, url: string) {
+  const $ = load(
+    html,
+    {
+      xml: { xmlMode: false, recognizeSelfClosing: true, lowerCaseTags: false },
+    },
+    false,
+  );
+  $("script, style, .header-anchor, button.copy").remove();
+  let linkedDemo = false;
+  $.root()
+    .find("*")
+    .each((_, el) => {
+      if (el.name === "LazyImage") {
+        const { src, alt } = el.attribs;
+        $(el).replaceWith($("<img>").attr({ src, alt: alt || "" }));
+      } else if (el.name === "LinkCard") {
+        const { url: href, title } = el.attribs;
+        $(el).replaceWith(
+          $("<a>")
+            .attr("href", href)
+            .text(title || href),
+        );
+      } else if (/^[A-Z]/.test(el.name)) {
+        if (linkedDemo) $(el).remove();
+        else
+          $(el).replaceWith(
+            $("<a>").attr("href", url).text("在原文中查看交互演示"),
+          );
+        linkedDemo = true;
+      }
+    });
+  $("a[href], img[src]").each((_, el) => {
+    const key = el.name === "a" ? "href" : "src";
+    const value = el.attribs[key];
+    if (!/^[a-z][\w+.-]*:/i.test(value)) {
+      $(el).attr(key, new URL(value, url).href);
+    }
+  });
+  return $.html().replaceAll("&ZeroWidthSpace;", "");
+}
+
 async function generateRssContent(
   config: SiteConfig,
   rssOptions: RSSOptions,
@@ -156,9 +201,7 @@ async function generateRssContent(
       id: link,
       link,
       description,
-      content: transform(
-        (htmlCache.get(post.filepath) ?? "").replaceAll("&ZeroWidthSpace;", ""),
-      ),
+      content: transform(feedHtml(htmlCache.get(post.filepath) ?? "", link)),
       author: [{ name: author }],
       date: new Date(date),
     });
