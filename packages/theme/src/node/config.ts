@@ -1,4 +1,14 @@
 import type { DefaultTheme, UserConfig } from "vitepress";
+import { join } from "node:path";
+import matter from "gray-matter";
+import {
+  isPost,
+  parsePostPath,
+  postMeta,
+  postRoute,
+  type LegacyPosts,
+  type Topics,
+} from "./utils/page-path";
 import type { FontConfig } from "./fontmin";
 import { getVersions } from "./injectVersion";
 import { fontPlugin } from "./plugins/font";
@@ -11,6 +21,9 @@ import { pageHead } from "./conf/seo";
 
 type themeOpts = {
   baseUrl: string;
+  contentRoot: string;
+  legacyPosts: LegacyPosts;
+  topics: Topics;
   rss: RSSOptions;
 };
 export interface ShellRainingBlogThemeConfig extends DefaultTheme.Config {
@@ -20,10 +33,20 @@ export interface ShellRainingBlogThemeConfig extends DefaultTheme.Config {
 
 export function createConfig({
   baseUrl,
+  contentRoot,
+  legacyPosts,
+  topics,
   rss,
 }: themeOpts): UserConfig<ShellRainingBlogThemeConfig> {
+  const migratedDates = new Map<string, number>();
   return {
     appearance: false,
+    srcExclude: ["**/.obsidian/**", "posts/private/**", "docs/**"],
+    rewrites(file) {
+      if (!isPost(file)) return file;
+      const { data } = matter.read(join(contentRoot, file));
+      return postRoute(parsePostPath(file, data.slug).slug);
+    },
     vite: {
       build: {
         target: "esnext",
@@ -35,7 +58,7 @@ export function createConfig({
       optimizeDeps: { exclude: ["mermaid"] },
       plugins: [
         fontPlugin,
-        RssPlugin(rss),
+        RssPlugin({ ...rss, legacyPosts }),
         linkCardPreloadPlugin({
           enabled: true,
           excludeDomains: [],
@@ -75,9 +98,12 @@ export function createConfig({
       hostname: baseUrl,
       transformItems(items) {
         // 首页和照片墙由其他文件生成，index.md 的提交时间不是页面更新时间。
-        return items.map((item) =>
-          item.url.startsWith("docs/") ? item : { ...item, lastmod: undefined },
-        );
+        return items.map((item) => ({
+          ...item,
+          lastmod: isPost(item.url)
+            ? (item.lastmod ?? migratedDates.get(item.url))
+            : undefined,
+        }));
       },
     },
     markdown: markdownConf,
@@ -89,8 +115,28 @@ export function createConfig({
       return [["meta", { name: "description", content: description }]];
     },
     async transformPageData(pageData, ctx) {
-      const versions = await getVersions(pageData, ctx);
-      pageData.versions = versions;
+      const post = isPost(pageData.filePath)
+        ? postMeta(pageData.filePath, pageData.frontmatter, topics)
+        : undefined;
+      if (post) Object.assign(pageData.frontmatter, post);
+      const previous =
+        post && Object.hasOwn(legacyPosts, post.slug)
+          ? legacyPosts[post.slug]
+          : undefined;
+      pageData.versions = await getVersions(pageData, ctx, previous);
+      // 重命名尚未提交时，Git 只能找到旧文件的时间。
+      if (
+        post &&
+        !pageData.lastUpdated &&
+        pageData.frontmatter.lastUpdated !== false &&
+        pageData.versions.length
+      ) {
+        const date = Date.parse(pageData.versions[0].timestamp);
+        if (Number.isFinite(date)) {
+          pageData.lastUpdated = date;
+          migratedDates.set(`posts/${post.slug}/`, date);
+        }
+      }
       pageData.frontmatter.sidebar = !!pageData.frontmatter.series;
       // 放进 frontmatter，确保客户端切换文章时同步更新 head。
       pageData.frontmatter.head = [

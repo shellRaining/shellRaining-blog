@@ -1,6 +1,9 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import { createConfig } from "@shellraining/theme/config";
 import type { ShellRainingBlogThemeConfig } from "@shellraining/theme/config";
+import legacyPosts from "../legacy-posts.json";
+import { topics } from "../content-rules.json";
 
 const baseUrl = "https://shellraining.xyz";
 const title = "shellRaining's blog";
@@ -10,6 +13,9 @@ const author = {
 };
 const shellRainingBlogThemeConfigOpts = createConfig({
   baseUrl,
+  contentRoot: fileURLToPath(new URL("../", import.meta.url)),
+  legacyPosts,
+  topics,
   rss: {
     title,
     baseUrl,

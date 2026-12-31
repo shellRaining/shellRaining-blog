@@ -4,7 +4,13 @@ import type { PageData, TransformPageContext } from "vitepress";
 
 function getGitPageVersions(file: string): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawn("git", ["log", "--pretty='%H %ai'", file]);
+    const child = spawn("git", [
+      "log",
+      "--follow",
+      "--pretty=%H %ai",
+      "--",
+      file,
+    ]);
     let output = "";
     child.stdout.on("data", (data) => {
       output += data;
@@ -19,14 +25,23 @@ function getGitPageVersions(file: string): Promise<string> {
 export async function getVersions(
   pageData: PageData,
   ctx: TransformPageContext,
+  previousUrl?: string,
 ) {
-  const pagePath = join(ctx.siteConfig.root, pageData.filePath);
-  const gitTimestamp = await getGitPageVersions(pagePath);
+  const pagePath = join(ctx.siteConfig.srcDir, pageData.filePath);
+  let gitTimestamp = await getGitPageVersions(pagePath);
+  if (!gitTimestamp && previousUrl) {
+    const oldFile = previousUrl
+      .slice(1)
+      .replace(/\/$/, "/index.md")
+      .replace(/\.html$/, ".md");
+    gitTimestamp = await getGitPageVersions(
+      join(ctx.siteConfig.srcDir, oldFile),
+    );
+  }
   const versions = gitTimestamp
     .trim()
     .split("\n")
     .map((line) => {
-      line = line.slice(1, -1);
       const regex = /^(\S+)\s+(.*)$/;
       const match = line.match(regex);
       if (match) {

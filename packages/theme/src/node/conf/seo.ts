@@ -1,6 +1,6 @@
 import type { HeadConfig, PageData, SiteData } from "vitepress";
 import type { ShellRainingBlogThemeConfig } from "../config";
-import { pagePath } from "../utils/page-path";
+import { isPost, pagePath } from "../utils/page-path";
 
 export function pageHead(
   page: PageData,
@@ -11,14 +11,14 @@ export function pageHead(
   const url = new URL(path, baseUrl).href;
   const title = page.title || site.title;
   const description = page.description || site.description;
-  const isPost = page.relativePath.startsWith("docs/");
+  const article = isPost(page.filePath);
   const author = site.themeConfig.author;
   const data = {
     "@context": "https://schema.org",
     url,
     description,
     inLanguage: site.lang,
-    ...(isPost
+    ...(article
       ? {
           "@type": "BlogPosting",
           headline: title,
@@ -38,12 +38,20 @@ export function pageHead(
             url: new URL("/", baseUrl).href,
           },
         }
-      : { "@type": path === "/" ? "WebSite" : "CollectionPage", name: title }),
+      : {
+          "@type":
+            path === "/"
+              ? "WebSite"
+              : path === "/photos/"
+                ? "CollectionPage"
+                : "WebPage",
+          name: title,
+        }),
   };
 
   return [
     ["link", { rel: "canonical", href: url }],
-    ["meta", { property: "og:type", content: isPost ? "article" : "website" }],
+    ["meta", { property: "og:type", content: article ? "article" : "website" }],
     ["meta", { property: "og:site_name", content: site.title }],
     ["meta", { property: "og:url", content: url }],
     ["meta", { property: "og:title", content: title }],
