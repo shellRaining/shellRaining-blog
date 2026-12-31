@@ -15,14 +15,25 @@ const site = {
 
 describe("页面元数据", () => {
   it.each([
-    ["index.md", "/", "WebSite"],
-    ["photos/index.md", "/photos/", "CollectionPage"],
-    ["docs/topic/index.md", "/docs/topic/", "BlogPosting"],
-    ["docs/topic/my-index.md", "/docs/topic/my-index.html", "BlogPosting"],
-  ])("%s 的规范地址与结构化数据一致", (relativePath, path, type) => {
+    ["index.md", "index.md", "/", "WebSite"],
+    ["photos/index.md", "photos/index.md", "/photos/", "CollectionPage"],
+    ["sites/demo/index.md", "sites/demo/index.md", "/sites/demo/", "WebPage"],
+    [
+      "posts/web/my-index.md",
+      "posts/my-index/index.md",
+      "/posts/my-index/",
+      "BlogPosting",
+    ],
+    [
+      "posts/ai/tool/index.md",
+      "posts/my-tool/index.md",
+      "/posts/my-tool/",
+      "BlogPosting",
+    ],
+  ])("%s 的规范地址与结构化数据一致", (filePath, relativePath, path, type) => {
     const page: PageData = {
       relativePath,
-      filePath: relativePath,
+      filePath,
       headers: [],
       title: "标题 </script>",
       description: "文章摘要",

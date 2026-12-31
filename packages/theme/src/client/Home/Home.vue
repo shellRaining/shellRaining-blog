@@ -13,10 +13,7 @@ const { page } = useData();
 const vimBindings = useVimKeyBindings();
 const { isMobile } = useMobile();
 
-const posts = data.filter(({ frontmatter }) => {
-  return Object.keys(frontmatter).length !== 0;
-});
-const groupedPosts = posts.reduce(
+const groupedPosts = data.posts.reduce(
   (acc, post) => {
     const date = dayjs(post.frontmatter.date);
     const groupKey = date.format("YYYY-MM");

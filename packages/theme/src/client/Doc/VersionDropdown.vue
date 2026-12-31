@@ -9,7 +9,7 @@ const fmtedDate = computed(() => {
   return page.value.versions?.map((item) => {
     return {
       timestamp: item.timestamp.slice(0, -6),
-      hash: item.hash.slice(0, 6),
+      hash: item.hash,
     };
   });
 });
@@ -46,11 +46,11 @@ function toggle() {
       <ul v-if="open" class="items">
         <li v-for="item in fmtedDate">
           <a
-            :href="'https://github.com/shellRaining/blog/commit/' + item.hash"
+            :href="'https://github.com/shellRaining/shellRaining-blog/commit/' + item.hash"
             class="item"
           >
             <time :datetime="item.timestamp"> {{ item.timestamp }}</time>
-            <code>{{ item.hash }}</code>
+            <code>{{ item.hash.slice(0, 6) }}</code>
           </a>
         </li>
       </ul>

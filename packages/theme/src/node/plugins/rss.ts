@@ -6,12 +6,19 @@ import { Feed } from "feed";
 import type { FeedOptions } from "feed";
 import { load } from "cheerio";
 import matter from "gray-matter";
-import { pagePath } from "../utils/page-path";
+import {
+  isPost,
+  pagePath,
+  parsePostPath,
+  postIdentity,
+  postRoute,
+  type LegacyPosts,
+} from "../utils/page-path";
 
 // Helper functions that were in @sugarat/theme-shared
 
 function getVitePressPages(config: SiteConfig) {
-  return config.pages.map((page) => ({
+  return config.pages.filter(isPost).map((page) => ({
     filepath: path.join(config.srcDir, page),
     page,
     // These are simplified assumptions
@@ -52,6 +59,7 @@ function formatDate(date: Date | string | number | undefined): string {
 export type RSSOptions = Omit<FeedOptions, "id"> & {
   id?: string;
   baseUrl: string;
+  legacyPosts?: LegacyPosts;
   filename?: string;
   transform?: (content: string) => string;
 };
@@ -62,6 +70,7 @@ export interface PostInfo {
   description: string;
   date: string;
   title: string;
+  guid: string;
   url: string;
   frontmatter: {
     [key: string]: any;
@@ -95,7 +104,7 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
       excerpt: true,
     });
 
-    if (!page.page.startsWith("docs/") || frontmatter.publish === false) {
+    if (frontmatter.publish === false) {
       continue;
     }
 
@@ -111,7 +120,8 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
     frontmatter.description =
       frontmatter.description || excerpt || getTextSummary(content, 100);
 
-    const url = pagePath(page.page, config.cleanUrls);
+    const { slug } = parsePostPath(page.page, frontmatter.slug);
+    const url = pagePath(postRoute(slug));
 
     posts.push({
       filepath: page.filepath,
@@ -120,13 +130,17 @@ export async function getPostsData(config: SiteConfig, ops: RSSOptions) {
       description: frontmatter.description,
       date: frontmatter.date,
       title: frontmatter.title,
+      guid: new URL(postIdentity(slug, ops.legacyPosts ?? {}), ops.baseUrl)
+        .href,
       url,
       frontmatter,
     });
   }
 
+  // 同一天的条目依旧按原地址升序，避免目录重排导致阅读器顺序变化。
   posts.sort(
-    (a, b) => +new Date(b.date as string) - +new Date(a.date as string),
+    (a, b) =>
+      Date.parse(b.date) - Date.parse(a.date) || (a.guid < b.guid ? -1 : 1),
   );
 
   for (const post of posts) {
@@ -198,7 +212,7 @@ async function generateRssContent(
     const link = `${baseUrl}${url}`;
     feed.addItem({
       title,
-      id: link,
+      id: post.guid,
       link,
       description,
       content: transform(feedHtml(htmlCache.get(post.filepath) ?? "", link)),

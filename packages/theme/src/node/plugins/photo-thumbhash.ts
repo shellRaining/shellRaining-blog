@@ -24,7 +24,7 @@ export interface Photo {
 
 const defaultOptions: Required<PhotoThumbHashOptions> = {
   enabled: true,
-  dataFilePath: "docs/photos/data.ts",
+  dataFilePath: "photos/data.ts",
 };
 
 export const photoThumbHashPlugin = (

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useData } from "vitepress";
-import { data as collections } from "../../node/loader/series.data";
+import { data } from "../../node/loader/posts.data";
 import { computed } from "vue";
 
 const { frontmatter } = useData();
 const seriesName = computed(() => frontmatter.value?.series?.name);
 const series = computed(() =>
-  seriesName.value ? collections[seriesName.value] : [],
+  seriesName.value ? data.series[seriesName.value] : [],
 );
 const currentIndex = computed(() =>
   seriesName.value ? frontmatter.value?.series?.part - 1 : -1,
@@ -22,7 +22,7 @@ const getItemStatus = (index: number) => {
 </script>
 
 <template>
-  <div v-if="seriesName" class="series-navigation">
+  <div v-if="seriesName" class="series-navigation" data-series-nav>
     <header class="series-header">
       <h3 class="series-title">系列文章</h3>
       <p class="series-description">{{ seriesName }}</p>
@@ -37,7 +37,17 @@ const getItemStatus = (index: number) => {
           :class="[getItemStatus(index)]"
           :style="{ animationDelay: `${index * 0.1}s` }"
         >
-          <a :href="item.url" class="series-link">
+          <a
+            :href="item.url"
+            :rel="
+              index === currentIndex - 1
+                ? 'prev'
+                : index === currentIndex + 1
+                  ? 'next'
+                  : undefined
+            "
+            class="series-link"
+          >
             <span class="series-indicator"></span>
             <span class="series-text">{{ item.title }}</span>
           </a>

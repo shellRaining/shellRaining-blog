@@ -78,7 +78,7 @@ export function useVimKeyBindings() {
   // Get current page type
   const pageType = computed(() => {
     if (page.value.relativePath === "index.md") return PAGE_TYPES.HOME;
-    if (page.value.relativePath.startsWith("docs/")) return PAGE_TYPES.ARTICLE;
+    if (page.value.relativePath.startsWith("posts/")) return PAGE_TYPES.ARTICLE;
     return PAGE_TYPES.OTHER;
   });
 

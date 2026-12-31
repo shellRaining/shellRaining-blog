@@ -15,6 +15,7 @@ node_modules
 pnpm-global
 TODOs.md
 docs/private
+posts/private
 public/font
 *.woff2
 .markdownlint.yaml
